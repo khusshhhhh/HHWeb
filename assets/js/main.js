@@ -897,5 +897,18 @@
   // Big outline index on inner heroes
   $$('.page-hero__index').forEach((el) => gsap.to(el, { yPercent: 40, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top top', end: 'bottom top', scrub: true } }));
 
+  // Built across Adelaide: slow horizontal gallery
+  document.querySelectorAll('.hzg').forEach((sec) => {
+    const track = sec.querySelector('.hzg__track'), cards = [...sec.querySelectorAll('.hzg__card')], idx = sec.querySelector('[data-hzg-idx]'), bar = sec.querySelector('.hzg__progress span');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { cards.forEach((c) => c.classList.add('is-in')); return; }
+    const total = cards.length - 1;
+    gsap.to(track, { x: () => -(track.scrollWidth - innerWidth), ease: 'none', scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom bottom', scrub: 2.2, invalidateOnRefresh: true,
+      onUpdate: (s) => {
+        if (idx) idx.textContent = String(Math.min(total, 1 + Math.floor(s.progress * total))).padStart(2, '0');
+        if (bar) bar.style.transform = 'scaleX(' + s.progress + ')';
+        cards.forEach((c) => { const r = c.getBoundingClientRect(); if (r.left < innerWidth * 0.92) c.classList.add('is-in'); const im = c.querySelector('img'); if (im) im.style.transform = 'translateX(' + ((r.left / innerWidth - 0.5) * -6) + '%)'; });
+      } } });
+  });
+
   addEventListener('load', () => ScrollTrigger.refresh());
 })();

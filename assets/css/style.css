@@ -1385,3 +1385,25 @@ body.modal-open { overflow: hidden; }
   .proj-hero__shade { display: none; }
   .proj-hero__content { position: relative; inset: auto; padding: 28px 0 44px; }
 }
+
+/* ---------- Built across Adelaide (horizontal gallery) ---------- */
+.hzg { position: relative; height: 560vh; color: var(--white); }
+.hzg__pin { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: clamp(20px, 4vh, 44px); }
+.hzg__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; width: 100%; }
+.hzg__head .display-lg { line-height: 0.92; }
+.hzg__count { font-family: var(--f-mono); font-size: 12px; letter-spacing: 2px; color: var(--g-meta-dark); }
+.hzg__track { display: flex; gap: clamp(16px, 2.4vw, 36px); padding: 0 max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); will-change: transform; }
+.hzg__card { flex: 0 0 auto; width: clamp(280px, 40vw, 600px); }
+.hzg__img { aspect-ratio: 4 / 3; overflow: hidden; background: #1d1d1d; clip-path: inset(10%); transition: clip-path 1.4s var(--ease-out); }
+.hzg__card.is-in .hzg__img { clip-path: inset(0); }
+.hzg__img img { width: 116%; max-width: none; height: 100%; object-fit: cover; margin-left: -8%; filter: grayscale(1) contrast(1.05); transition: filter 900ms var(--ease); }
+.hzg__card:hover .hzg__img img { filter: none; }
+.hzg__meta { display: flex; justify-content: space-between; align-items: baseline; margin-top: 14px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--g-meta-dark); }
+.hzg__meta b { font-family: var(--f-display); font-size: clamp(18px, 1.6vw, 24px); letter-spacing: -0.02em; text-transform: none; color: var(--white); font-weight: 600; }
+.hzg__card--all { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; width: clamp(220px, 26vw, 380px); align-self: flex-start; border: 1px solid var(--g-line-dark); font-family: var(--f-display); font-weight: 700; font-size: clamp(24px, 2.4vw, 36px); letter-spacing: -0.03em; transition: background 400ms, color 400ms; }
+.hzg__card--all:hover { background: var(--green); color: var(--black); }
+.hzg__card--all i { font-style: normal; display: inline-block; transition: transform 400ms var(--ease-out); }
+.hzg__card--all:hover i { transform: translateX(8px); }
+.hzg__progress { height: 1px; background: var(--g-line-dark); }
+.hzg__progress span { display: block; height: 100%; width: 100%; background: var(--green); transform: scaleX(0); transform-origin: left; }
+@media (prefers-reduced-motion: reduce) { .hzg { height: auto; } .hzg__pin { position: static; height: auto; padding: var(--band-y) 0; } .hzg__track { overflow-x: auto; } .hzg__img { clip-path: none; } }
