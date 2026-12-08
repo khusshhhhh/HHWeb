@@ -15,6 +15,9 @@ RewriteEngine On
 # The database and PHP includes are never served
 RewriteRule ^(data|includes)(/|$) - [F,L,NC]
 
+# Private client selection form
+RewriteRule ^selection-form/?$ selection-form.php [L]
+
 # House & Land listings
 RewriteRule ^house-land/sitemap$ house-land/sitemap.php [L]
 RewriteRule ^house-land/([a-z0-9-]+)$ house-land/listing.php?slug=$1 [L,QSA]
