@@ -31,7 +31,9 @@ function photo($cat, $opt) {
     $p = "assets/img/selections/$cat-$opt.$ext";
     if (is_file(__DIR__ . '/' . $p)) return $p;
   }
-  return null;
+  static $u = null;
+  if ($u === null) $u = is_file(__DIR__ . '/includes/selection-photos.php') ? include __DIR__ . '/includes/selection-photos.php' : [];
+  return isset($u["$cat-$opt"]) ? 'https://images.unsplash.com/' . $u["$cat-$opt"] . '?w=480&h=360&fit=crop&auto=format&q=70' : null;
 }
 
 // Same SMTP helper as send.php (Google Workspace, smtp.gmail.com:465)
@@ -294,7 +296,7 @@ footer{border-top:1px solid var(--black);padding:24px 0;font:500 12px var(--mono
           <label class="opt <?= $multi ? '' : 'radio' ?>">
             <input type="<?= $multi ? 'checkbox' : 'radio' ?>" name="sel[<?= h($k) ?>]<?= $multi ? '[]' : '' ?>" value="<?= h($ok) ?>" <?= in_array($ok, $picked, true) ? 'checked' : '' ?>>
             <?php if ($img): ?>
-              <span class="vis"><img src="<?= h($img) ?>" alt="<?= h($label) ?>" loading="lazy"></span>
+              <span class="vis"><img src="<?= h($img) ?>" alt="<?= h($label) ?>" loading="lazy" onerror="this.remove()"></span>
             <?php elseif ($isColour): ?>
               <span class="vis" style="background:<?= h($vis) ?>"></span>
             <?php else: ?>
@@ -323,7 +325,7 @@ footer{border-top:1px solid var(--black);padding:24px 0;font:500 12px var(--mono
       </div>
     </div>
   </form>
-  <footer><div class="wrap">Hills &amp; Harbour · Adelaide · 0415 386 318</div></footer>
+  <footer><div class="wrap">Hills &amp; Harbour · Adelaide · 0415 386 318 · Photos are examples only, from Unsplash</div></footer>
   <script>
     var f = document.getElementById('selform');
     function count() {
