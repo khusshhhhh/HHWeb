@@ -188,6 +188,7 @@ h2.group{font-size:28px;letter-spacing:-.02em;padding:56px 0 8px;border-bottom:1
 .opt:hover{border-color:var(--black)}
 .opt input{position:absolute;opacity:0;pointer-events:none}
 .opt .vis{aspect-ratio:4/3;background:var(--panel);background-size:cover;background-position:center;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.opt .vis .chip{position:absolute;left:8px;bottom:8px;width:34px;height:34px;border:2px solid #fff;outline:1px solid #0003}
 .opt .vis img{width:100%;height:100%;object-fit:cover;display:block}
 .opt .txt{padding:10px 12px 12px}
 .opt b{display:block;font-size:15px;font-weight:600}
@@ -296,7 +297,7 @@ footer{border-top:1px solid var(--black);padding:24px 0;font:500 12px var(--mono
           <label class="opt <?= $multi ? '' : 'radio' ?>">
             <input type="<?= $multi ? 'checkbox' : 'radio' ?>" name="sel[<?= h($k) ?>]<?= $multi ? '[]' : '' ?>" value="<?= h($ok) ?>" <?= in_array($ok, $picked, true) ? 'checked' : '' ?>>
             <?php if ($img): ?>
-              <span class="vis"><img src="<?= h($img) ?>" alt="<?= h($label) ?>" loading="lazy" onerror="this.remove()"></span>
+              <span class="vis"><img src="<?= h($img) ?>" alt="<?= h($label) ?>" loading="lazy" onerror="this.remove()"><?php if ($isColour): ?><i class="chip" style="background:<?= h($vis) ?>"></i><?php endif; ?></span>
             <?php elseif ($isColour): ?>
               <span class="vis" style="background:<?= h($vis) ?>"></span>
             <?php else: ?>
