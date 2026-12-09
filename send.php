@@ -29,6 +29,36 @@ function clean($v, $max = 200) {
 }
 function one_line($v) { return preg_replace('/[\r\n]+/', ' ', $v); }
 
+// Minimal authenticated SMTP over SSL (smtp.gmail.com:465). Returns true when the server accepts the message.
+function smtp_send($user, $pass, $to, $subject, $body, array $headers) {
+  $fp = @stream_socket_client('ssl://smtp.gmail.com:465', $en, $es, 15);
+  if (!$fp) { error_log("SMTP connect failed: $es"); return false; }
+  stream_set_timeout($fp, 15);
+  $read = function () use ($fp) {
+    $out = '';
+    while (($line = fgets($fp, 515)) !== false) { $out .= $line; if (isset($line[3]) && $line[3] === ' ') break; }
+    return $out;
+  };
+  $cmd = function ($c, $expect) use ($fp, $read) {
+    if ($c !== null) fwrite($fp, $c . "\r\n");
+    $r = $read();
+    if ((int) substr($r, 0, 3) !== $expect) { error_log('SMTP error: ' . trim($r)); return false; }
+    return true;
+  };
+  // Gmail only allows sending "From" the signed-in account or its aliases
+  $headers = array_values(array_filter($headers, fn($h) => stripos($h, 'From:') !== 0));
+  array_unshift($headers, 'From: =?UTF-8?B?' . base64_encode(FROM_NAME) . '?= <' . $user . '>');
+  $data = implode("\r\n", array_merge($headers, ['To: <' . $to . '>', 'Subject: ' . $subject, 'Date: ' . date('r')]))
+        . "\r\n\r\n" . preg_replace('/^\./m', '..', str_replace(["\r\n", "\n"], ["\n", "\r\n"], $body));
+  $ok = $cmd(null, 220) && $cmd('EHLO hillsandharbour.com.au', 250) && $cmd('AUTH LOGIN', 334)
+     && $cmd(base64_encode($user), 334) && $cmd(base64_encode($pass), 235)
+     && $cmd("MAIL FROM:<$user>", 250) && $cmd("RCPT TO:<$to>", 250) && $cmd('DATA', 354)
+     && $cmd($data . "\r\n.", 250);
+  @fwrite($fp, "QUIT\r\n");
+  fclose($fp);
+  return $ok;
+}
+
 // The secret that signs "not a robot" tokens lives in send-config.php, which is kept out of git.
 // The server writes it with a fresh random value the first time this script runs.
 $cfgFile = __DIR__ . '/send-config.php';
@@ -131,7 +161,20 @@ $headers = [
   'Content-Transfer-Encoding: 8bit',
   'X-Mailer: PHP/' . phpversion(),
 ];
-$sent = mail(TO_EMAIL, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, implode("\r\n", $headers), '-f' . FROM_EMAIL);
+// Backup: every enquiry is also saved on the server, so none is lost if email fails
+$dir = __DIR__ . '/data/enquiries';
+if (!is_dir($dir)) @mkdir($dir, 0750, true);
+if (!is_file(__DIR__ . '/data/.htaccess')) @file_put_contents(__DIR__ . '/data/.htaccess', "Require all denied\n");
+@file_put_contents($dir . '/' . date('Y-m') . '.txt', $subject . "\n" . $body . "\n" . str_repeat('=', 48) . "\n\n", FILE_APPEND | LOCK_EX);
+
+$encSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
+$sent = false;
+// Preferred: send through Google Workspace SMTP (set smtp_user / smtp_pass in send-config.php)
+if (!empty($cfg['smtp_user']) && !empty($cfg['smtp_pass'])) {
+  $sent = smtp_send($cfg['smtp_user'], $cfg['smtp_pass'], TO_EMAIL, $encSubject, $body, $headers);
+}
+// Fallback: the hosting server's own mail()
+if (!$sent) $sent = mail(TO_EMAIL, $encSubject, $body, implode("\r\n", $headers), '-f' . FROM_EMAIL);
 if (!$sent) reply(false, 'We couldn\'t send that just now. Please email admin@hillsandharbour.com.au or call 0415 386 318.', 500);
 
 $hits[] = time();

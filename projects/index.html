@@ -21,10 +21,9 @@
 <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Geist+Mono:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="preload" href="../assets/fonts/geist-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261209">
 <script>
   (function (r) {
     try {
@@ -32,7 +31,7 @@
       if (!sessionStorage.getItem('hh-loaded') && !calm) r.classList.add('is-loading');
       if (sessionStorage.getItem('hh-pt')) { r.classList.add('pt-in'); sessionStorage.removeItem('hh-pt'); }
     } catch (e) {}
-    setTimeout(function () { r.classList.remove('is-loading', 'pt-in'); }, 6000);
+    setTimeout(function () { r.classList.remove('is-loading', 'pt-in'); }, 2500);
   })(document.documentElement);
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://hillsandharbour.com.au/about#khush-patel", "name": "Khush Patel", "jobTitle": "Co-founder and Project Manager", "telephone": "+61415386318", "email": "admin@hillsandharbour.com.au", "url": "https://hillsandharbour.com.au/about", "worksFor": {"@type": "Organization", "name": "Hills & Harbour", "url": "https://hillsandharbour.com.au/"}, "address": {"@type": "PostalAddress", "addressLocality": "Adelaide", "addressRegion": "SA", "addressCountry": "AU"}, "description": "Khush Patel is co-founder of Hills & Harbour in Adelaide, with substantial experience in project management, administration and planning for custom homes, land division and residential developments.", "knowsAbout": ["Custom house building", "Residential project management", "Construction project management", "Land management", "Land subdivision", "Property development", "Real estate development", "Development approvals", "Planning and Design Code SA"]}</script>
@@ -42,8 +41,8 @@
 
 <div class="loader" aria-hidden="true">
   <div class="loader__logo">
-    <img class="reveal-a" src="../assets/img/hh-logo-white.png" alt="">
-    <img class="reveal-b" src="../assets/img/hh-logo-white.png" alt="">
+    <img width="2400" height="921" class="reveal-a" src="../assets/img/hh-logo-white.png" alt="">
+    <img width="2400" height="921" class="reveal-b" src="../assets/img/hh-logo-white.png" alt="">
   </div>
   <div class="loader__meta">
     <span>Adelaide, South Australia</span>
@@ -52,7 +51,7 @@
   </div>
   <div class="loader__bar"></div>
 </div>
-<div class="pt" aria-hidden="true"><img src="../assets/img/hh-logo-white.png" alt="Hills &amp; Harbour logo"></div>
+<div class="pt" aria-hidden="true"><img width="2400" height="921" src="../assets/img/hh-logo-white.png" alt="Hills &amp; Harbour logo"></div>
 <div class="scroll-progress" aria-hidden="true"><span></span></div>
 <div class="cursor" aria-hidden="true"><div class="cursor__dot"><span></span></div></div>
 
@@ -72,13 +71,13 @@
           </a>
           <div class="dropdown">
             <a href="../custom-houses.html">
-              <div class="dropdown__img"><img src="../assets/img/projects/payneham-south-elevation.webp" alt="Two-storey custom home at dusk in Adelaide, managed by Hills &amp; Harbour" loading="lazy"></div>
+              <div class="dropdown__img"><img width="1672" height="941" src="../assets/img/projects/payneham-south-elevation.webp" alt="Two-storey custom home at dusk in Adelaide, managed by Hills &amp; Harbour" loading="lazy"></div>
               <span class="dropdown__num">01 · Service</span>
               <span class="dropdown__title">Custom Houses</span>
               <span class="dropdown__desc">One home, planned around your block and your brief.</span>
             </a>
             <a href="../development-projects.html">
-              <div class="dropdown__img"><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=560&q=72" alt="Timber frame of a new home under construction in Adelaide" loading="lazy"></div>
+              <div class="dropdown__img"><img decoding="async" width="800" height="533" srcset="../assets/img/stock/timber-frame-of-a-new-home-under-800.webp 800w, ../assets/img/stock/timber-frame-of-a-new-home-under-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" src="../assets/img/stock/timber-frame-of-a-new-home-under-800.webp" alt="Timber frame of a new home under construction in Adelaide" loading="lazy"></div>
               <span class="dropdown__num">02 · Service</span>
               <span class="dropdown__title">Development Projects</span>
               <span class="dropdown__desc">Land, subdivision and multiple dwellings, run as one project.</span>
@@ -110,11 +109,11 @@
     <p class="mobile-menu__label" data-mm>Services</p>
     <div class="mobile-menu__services">
       <a href="../custom-houses.html" data-mm>
-        <span class="mobile-menu__img"><img src="../assets/img/projects/payneham-south-elevation.webp" alt="Two-storey custom home at dusk in Adelaide, managed by Hills &amp; Harbour" loading="lazy"></span>
+        <span class="mobile-menu__img"><img width="1672" height="941" src="../assets/img/projects/payneham-south-elevation.webp" alt="Two-storey custom home at dusk in Adelaide, managed by Hills &amp; Harbour" loading="lazy"></span>
         <small>Service 01</small><span>Custom Houses</span>
       </a>
       <a href="../development-projects.html" data-mm>
-        <span class="mobile-menu__img"><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=480&q=60" alt="Timber frame of a new home under construction in Adelaide" loading="lazy"></span>
+        <span class="mobile-menu__img"><img decoding="async" width="800" height="533" srcset="../assets/img/stock/timber-frame-of-a-new-home-under-800.webp 800w, ../assets/img/stock/timber-frame-of-a-new-home-under-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" src="../assets/img/stock/timber-frame-of-a-new-home-under-800.webp" alt="Timber frame of a new home under construction in Adelaide" loading="lazy"></span>
         <small>Service 02</small><span>Development Projects</span>
       </a>
     </div>
@@ -149,7 +148,7 @@
     <div class="project-grid">
       <a class="project-card" href="payneham-south.html" data-cat="custom" data-cursor="View">
         <div class="project-card__media mask-img mono-img" data-reveal>
-          <img src="../assets/img/projects/payneham-south-elevation.webp" alt="Two-storey rendered home at dusk with a double garage, upper balcony and lit garden" loading="lazy">
+          <img fetchpriority="high" width="1672" height="941" src="../assets/img/projects/payneham-south-elevation.webp" alt="Two-storey rendered home at dusk with a double garage, upper balcony and lit garden">
         </div>
         <div class="project-card__meta">
           <div><h3 class="project-card__title">Coorara, Payneham South</h3><p class="project-card__sub">Custom house for a client · 5 bedrooms · Payneham South, SA 5070</p></div>
@@ -159,7 +158,7 @@
 
       <a class="project-card" href="telowie-avenue.html" data-cat="custom" data-cursor="View">
         <div class="project-card__media mask-img mono-img" data-reveal>
-          <img src="../assets/img/projects/telowie-avenue-render.webp" alt="Two-storey home with a rendered upper frame, dark cladding and stone pier" loading="lazy">
+          <img width="1448" height="1086" src="../assets/img/projects/telowie-avenue-render.webp" alt="Two-storey home with a rendered upper frame, dark cladding and stone pier" loading="lazy">
         </div>
         <div class="project-card__meta">
           <div><h3 class="project-card__title">Telowie, Ingle Farm</h3><p class="project-card__sub">Custom house for a client · 2 storeys · Ingle Farm, SA 5098</p></div>
@@ -169,7 +168,7 @@
 
       <a class="project-card" href="rostrevor.html" data-cat="custom" data-cursor="View">
         <div class="project-card__media mask-img mono-img" data-reveal>
-          <img src="../assets/img/projects/rostrevor-render.webp" alt="Single-storey home with an arched rendered facade and stone-clad garage" loading="lazy">
+          <img width="1672" height="941" src="../assets/img/projects/rostrevor-render.webp" alt="Single-storey home with an arched rendered facade and stone-clad garage" loading="lazy">
         </div>
         <div class="project-card__meta">
           <div><h3 class="project-card__title">Moyle, Rostrevor</h3><p class="project-card__sub">Custom house for a client · 4 bedrooms · Rostrevor, SA 5073</p></div>
@@ -179,7 +178,7 @@
 
       <a class="project-card" href="valley-view.html" data-cat="custom" data-cursor="View">
         <div class="project-card__media mask-img mono-img" data-reveal>
-          <img src="../assets/img/projects/valley-view-render.webp" alt="Single-storey home at dusk with a dark hipped roof and stone feature column" loading="lazy">
+          <img width="1672" height="941" src="../assets/img/projects/valley-view-render.webp" alt="Single-storey home at dusk with a dark hipped roof and stone feature column" loading="lazy">
         </div>
         <div class="project-card__meta">
           <div><h3 class="project-card__title">Penelope, Valley View</h3><p class="project-card__sub">Custom house for a client · 3 bedrooms · Valley View, SA 5093</p></div>
@@ -189,7 +188,7 @@
 
       <a class="project-card" href="salisbury-downs-residence.html" data-cat="custom" data-cursor="View">
         <div class="project-card__media mask-img mono-img" data-reveal>
-          <img src="../assets/img/projects/salisbury-downs-residence-render.webp" alt="Single-storey home with a hipped dark roof and timber front door" loading="lazy">
+          <img width="1800" height="1012" src="../assets/img/projects/salisbury-downs-residence-render.webp" alt="Single-storey home with a hipped dark roof and timber front door" loading="lazy">
         </div>
         <div class="project-card__meta">
           <div><h3 class="project-card__title">Amsterdam, Salisbury Downs</h3><p class="project-card__sub">Custom house for a client · 4 bedrooms · Salisbury Downs, SA 5108</p></div>
@@ -242,7 +241,7 @@
 
       <a class="project-card" href="ingle-farm.html" data-cat="development" data-cursor="View">
         <div class="project-card__media mask-img mono-img" data-reveal>
-          <img src="../assets/img/projects/ingle-farm-exterior.jpg" alt="Completed single-storey rendered home at Ingle Farm with a timber front door and black-framed windows" loading="lazy">
+          <img width="1600" height="1066" src="../assets/img/projects/ingle-farm-exterior.webp" alt="Completed single-storey rendered home at Ingle Farm with a timber front door and black-framed windows" loading="lazy">
         </div>
         <div class="project-card__meta">
           <div><h3 class="project-card__title">Albara, Ingle Farm</h3><p class="project-card__sub">Development · 2 single-storey homes · Ingle Farm, SA 5093</p></div>
@@ -252,7 +251,7 @@
 
       <a class="project-card" href="parafield-gardens.html" data-cat="development" data-cursor="View">
         <div class="project-card__media mask-img mono-img" data-reveal>
-          <img src="../assets/img/projects/parafield-gardens-render.jpg" alt="Two single-storey rendered homes side by side with double garages" loading="lazy">
+          <img width="1800" height="1272" src="../assets/img/projects/parafield-gardens-render.webp" alt="Two single-storey rendered homes side by side with double garages" loading="lazy">
         </div>
         <div class="project-card__meta">
           <div><h3 class="project-card__title">Taylor, Parafield Gardens</h3><p class="project-card__sub">Development · 2 single-storey homes · Parafield Gardens, SA 5107</p></div>
@@ -262,7 +261,7 @@
 
       <a class="project-card" href="holden-hill.html" data-cat="development" data-cursor="View">
         <div class="project-card__media mask-img mono-img" data-reveal>
-          <img src="../assets/img/projects/holden-hill-render.webp" alt="Two single-storey homes with timber garage doors and a central driveway" loading="lazy">
+          <img width="1800" height="1012" src="../assets/img/projects/holden-hill-render.webp" alt="Two single-storey homes with timber garage doors and a central driveway" loading="lazy">
         </div>
         <div class="project-card__meta">
           <div><h3 class="project-card__title">Elliot, Holden Hill</h3><p class="project-card__sub">Development · 2 single-storey homes · Holden Hill, SA 5088</p></div>
@@ -272,7 +271,7 @@
 
       <a class="project-card" href="enfield.html" data-cat="development" data-cursor="View">
         <div class="project-card__media mask-img mono-img" data-reveal>
-          <img src="../assets/img/projects/enfield-render.webp" alt="Two single-storey homes with stone feature walls" loading="lazy">
+          <img width="1747" height="900" src="../assets/img/projects/enfield-render.webp" alt="Two single-storey homes with stone feature walls" loading="lazy">
         </div>
         <div class="project-card__meta">
           <div><h3 class="project-card__title">Corconda, Enfield</h3><p class="project-card__sub">Development · 2 single-storey homes · Enfield, SA 5085</p></div>
@@ -282,7 +281,7 @@
 
       <a class="project-card" href="elizabeth-east.html" data-cat="development" data-cursor="View">
         <div class="project-card__media mask-img mono-img" data-reveal>
-          <img src="../assets/img/projects/elizabeth-east-render.webp" alt="Three single-storey rendered homes in a row with cream garage doors" loading="lazy">
+          <img width="1672" height="941" src="../assets/img/projects/elizabeth-east-render.webp" alt="Three single-storey rendered homes in a row with cream garage doors" loading="lazy">
         </div>
         <div class="project-card__meta">
           <div><h3 class="project-card__title">Ballard, Elizabeth East</h3><p class="project-card__sub">Development · 3 single-storey homes · Elizabeth East, SA 5112</p></div>
@@ -292,7 +291,7 @@
 
       <a class="project-card" href="northfield.html" data-cat="development" data-cursor="View">
         <div class="project-card__media mask-img mono-img" data-reveal>
-          <img src="../assets/img/projects/northfield-render.webp" alt="Three single-storey homes in a row with dark garage doors and gabled entries" loading="lazy">
+          <img width="1672" height="941" src="../assets/img/projects/northfield-render.webp" alt="Three single-storey homes in a row with dark garage doors and gabled entries" loading="lazy">
         </div>
         <div class="project-card__meta">
           <div><h3 class="project-card__title">Wright, Northfield</h3><p class="project-card__sub">Development · 3 single-storey homes · Northfield, SA 5085</p></div>
@@ -302,7 +301,7 @@
 
       <a class="project-card" href="salisbury-downs.html" data-cat="development" data-cursor="View">
         <div class="project-card__media mask-img mono-img" data-reveal>
-          <img src="../assets/img/projects/salisbury-downs-render.webp" alt="Three single-storey homes in a row, each with a garage" loading="lazy">
+          <img width="1800" height="1012" src="../assets/img/projects/salisbury-downs-render.webp" alt="Three single-storey homes in a row, each with a garage" loading="lazy">
         </div>
         <div class="project-card__meta">
           <div><h3 class="project-card__title">Mayo, Salisbury Downs</h3><p class="project-card__sub">Development · 3 single-storey homes · Salisbury Downs, SA 5108</p></div>
@@ -312,7 +311,7 @@
 
       <a class="project-card" href="marion.html" data-cat="development" data-cursor="View">
         <div class="project-card__media mask-img mono-img" data-reveal>
-          <img src="../assets/img/projects/marion-render.webp" alt="Two single-storey homes with dark feature frames and white garage doors" loading="lazy">
+          <img width="1800" height="1012" src="../assets/img/projects/marion-render.webp" alt="Two single-storey homes with dark feature frames and white garage doors" loading="lazy">
         </div>
         <div class="project-card__meta">
           <div><h3 class="project-card__title">Norfolk, Marion</h3><p class="project-card__sub">Development · 2 single-storey homes · Marion, SA 5043</p></div>
@@ -322,7 +321,7 @@
 
       <a class="project-card" href="davoren-park.html" data-cat="development" data-cursor="View">
         <div class="project-card__media mask-img mono-img" data-reveal>
-          <img src="../assets/img/projects/davoren-park-render.webp" alt="Four two-storey townhouses at dusk" loading="lazy">
+          <img width="1596" height="986" src="../assets/img/projects/davoren-park-render.webp" alt="Four two-storey townhouses at dusk" loading="lazy">
         </div>
         <div class="project-card__meta">
           <div><h3 class="project-card__title">Peachey, Davoren Park</h3><p class="project-card__sub">4 townhouses · 784 m² · Davoren Park, SA</p></div>
@@ -386,6 +385,7 @@
         <ul>
           <li><a href="../custom-houses.html">Custom Houses</a></li>
           <li><a href="../development-projects.html">Development Projects</a></li>
+          <li><a href="../areas.html">Areas we service</a></li>
         </ul>
       </div>
       <div class="footer__col">
@@ -395,6 +395,7 @@
           <li><a href="tel:+61406437761">Vivek · 0406 437 761</a></li>
           <li><a href="mailto:admin@hillsandharbour.com.au">admin@hillsandharbour.com.au</a></li>
           <li class="caption">Adelaide, SA · <span data-clock></span></li>
+          <li class="caption">Mon to Fri 9am to 5pm · Sat by appointment · Sun closed</li>
         </ul>
       </div>
     </div>
@@ -405,11 +406,11 @@
       </div>
       <div>
         <h4>Suburbs we build in</h4>
-        <p>Projects across Adelaide's northern, eastern and southern suburbs, including <a href="../projects/salisbury-downs.html">Salisbury Downs</a>, <a href="../projects/parafield-gardens.html">Parafield Gardens</a>, <a href="../projects/ingle-farm.html">Ingle Farm</a>, <a href="../projects/davoren-park.html">Davoren Park</a>, <a href="../projects/elizabeth-east.html">Elizabeth East</a>, <a href="../projects/enfield.html">Enfield</a>, <a href="../projects/northfield.html">Northfield</a>, <a href="../projects/holden-hill.html">Holden Hill</a>, <a href="../projects/valley-view.html">Valley View</a>, <a href="../projects/rostrevor.html">Rostrevor</a>, <a href="../projects/payneham-south.html">Payneham South</a>, <a href="../projects/glenunga.html">Glenunga</a>, <a href="../projects/marion.html">Marion</a>.</p>
+        <p>We service <a href="../areas.html">every suburb in Greater Adelaide</a>, with projects including <a href="../projects/salisbury-downs.html">Salisbury Downs</a>, <a href="../projects/parafield-gardens.html">Parafield Gardens</a>, <a href="../projects/ingle-farm.html">Ingle Farm</a>, <a href="../projects/davoren-park.html">Davoren Park</a>, <a href="../projects/elizabeth-east.html">Elizabeth East</a>, <a href="../projects/enfield.html">Enfield</a>, <a href="../projects/northfield.html">Northfield</a>, <a href="../projects/holden-hill.html">Holden Hill</a>, <a href="../projects/valley-view.html">Valley View</a>, <a href="../projects/rostrevor.html">Rostrevor</a>, <a href="../projects/payneham-south.html">Payneham South</a>, <a href="../projects/glenunga.html">Glenunga</a>, <a href="../projects/marion.html">Marion</a>.</p>
         <p>Project management led by <a href="../about.html">Khush Patel</a>, co-founder of Hills &amp; Harbour. <a href="tel:+61415386318">0415 386 318</a></p>
       </div>
     </div>
-    <div class="footer__giant" aria-hidden="true"><img src="../assets/img/hh-logo-white.png" alt="Hills &amp; Harbour logo" loading="lazy"></div>
+    <div class="footer__giant" aria-hidden="true"><img width="2400" height="921" src="../assets/img/hh-logo-white.png" alt="Hills &amp; Harbour logo" loading="lazy"></div>
     <div class="footer__bar">
       <span>Hills &amp; Harbour | Website | <span data-year>2026</span></span>
       <span>Adelaide, South Australia</span>
@@ -421,6 +422,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/main.js?v=20261209" defer></script>
 </body>
 </html>

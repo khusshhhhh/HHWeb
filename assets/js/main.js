@@ -98,7 +98,7 @@
     const bar = $('.loader__bar', loader);
     const a = $('.reveal-a', loader);
     const b = $('.reveal-b', loader);
-    const dur = 1700;
+    const dur = 650;
     const t0 = performance.now();
     const tick = (now) => {
       const p = clamp((now - t0) / dur, 0, 1);
@@ -110,14 +110,14 @@
       if (b) b.style.clipPath = 'inset(50% ' + (100 - pb * 100) + '% 0 0)';
       if (p < 1) return requestAnimationFrame(tick);
       setTimeout(() => {
-        const anim = loader.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 100% 0)' }], { duration: 1000, easing: 'cubic-bezier(.65,.05,.36,1)', fill: 'forwards' });
-        setTimeout(fireReady, 380);
+        const anim = loader.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 100% 0)' }], { duration: 600, easing: 'cubic-bezier(.65,.05,.36,1)', fill: 'forwards' });
+        setTimeout(fireReady, 200);
         anim.onfinish = () => {
           root.classList.remove('is-loading');
           try { sessionStorage.setItem('hh-loaded', '1'); } catch (_) {}
           if (lenis) lenis.start();
         };
-      }, 250);
+      }, 80);
     };
     requestAnimationFrame(tick);
   } else {
@@ -631,10 +631,10 @@
   const nextEl = $('[data-next-project]');
   if (nextEl) {
     const LIST = [
-      ['glenunga', 'Portrush, Glenunga', 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=72', 'Development · In planning'],
-      ['ingle-farm', 'Albara, Ingle Farm', '../assets/img/projects/ingle-farm-exterior.jpg', 'Development · Complete'],
-      ['parafield-gardens', 'Taylor, Parafield Gardens', '../assets/img/projects/parafield-gardens-render.jpg', 'Development · Planning granted'],
-      ['payneham-south', 'Coorara, Payneham South', '../assets/img/projects/payneham-south-front.jpg', 'Custom house · In construction'],
+      ['glenunga', 'Portrush, Glenunga', '../assets/img/stock/adelaide-home-1600.webp', 'Development · In planning'],
+      ['ingle-farm', 'Albara, Ingle Farm', '../assets/img/projects/ingle-farm-exterior.webp', 'Development · Complete'],
+      ['parafield-gardens', 'Taylor, Parafield Gardens', '../assets/img/projects/parafield-gardens-render.webp', 'Development · Planning granted'],
+      ['payneham-south', 'Coorara, Payneham South', '../assets/img/projects/payneham-south-front.webp', 'Custom house · In construction'],
       ['telowie-avenue', 'Telowie, Ingle Farm', '../assets/img/projects/telowie-avenue-render.webp', 'Custom house · In construction'],
       ['holden-hill', 'Elliot, Holden Hill', '../assets/img/projects/holden-hill-render.webp', 'Development · Starts soon'],
       ['enfield', 'Corconda, Enfield', '../assets/img/projects/enfield-render.webp', 'Development · Construction started'],
@@ -911,4 +911,41 @@
   });
 
   addEventListener('load', () => ScrollTrigger.refresh());
+})();
+
+/* ---------- Mobile call / quote bar + blog reading aids ---------- */
+(function () {
+  var d = document;
+  var path = location.pathname;
+  var up = /\/(blog|projects|house-land)\//.test(path) ? '../' : '';
+  if (!/contact/.test(path) && !d.querySelector('.mobile-cta')) {
+    var bar = d.createElement('div');
+    bar.className = 'mobile-cta';
+    bar.innerHTML = '<a href="tel:+61415386318" class="mobile-cta__call" data-track="call">Call now</a>' +
+      '<a href="' + up + 'contact.html" class="mobile-cta__quote">Get a free quote</a>';
+    d.body.appendChild(bar);
+    d.body.classList.add('has-mobile-cta');
+  }
+  var art = d.querySelector('article.article');
+  if (art) {
+    var words = (art.textContent || '').trim().split(/\s+/).length;
+    var heads = Array.prototype.filter.call(art.querySelectorAll('h2[id]'), function (h) { return h.id !== 'faq' || true; });
+    var box = d.createElement('nav');
+    box.className = 'article-toc';
+    box.setAttribute('aria-label', 'In this article');
+    var html = '<p class="article-toc__meta">' + Math.max(1, Math.round(words / 220)) + ' min read</p>';
+    if (heads.length > 2) {
+      html += '<p class="article-toc__title">In this article</p><ol>' + heads.map(function (h) {
+        return '<li><a href="#' + h.id + '">' + h.textContent.replace(/[<>&]/g, '') + '</a></li>';
+      }).join('') + '</ol>';
+    }
+    box.innerHTML = html;
+    art.insertBefore(box, art.firstChild);
+    var cta = d.createElement('aside');
+    cta.className = 'article-cta';
+    cta.innerHTML = '<p class="article-cta__title">Planning a build or development in Adelaide?</p>' +
+      '<p>Talk to Khush Patel about your site. We assess the land, approvals and budget before you commit.</p>' +
+      '<a class="btn" href="../contact.html">Book a free site assessment</a>';
+    art.appendChild(cta);
+  }
 })();

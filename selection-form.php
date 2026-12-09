@@ -147,9 +147,8 @@ $old = $_POST;
 <title>Home Selections · Hills &amp; Harbour</title>
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<link rel="preload" href="assets/fonts/geist-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
 <style>
 :root{--black:#141414;--white:#fff;--line:#d6d6d6;--panel:#f2f2f2;--meta:#5c5c5c;--green:#127a45;--red:#c4302b;
   --f:"Geist","Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace}
@@ -236,7 +235,7 @@ footer{border-top:1px solid var(--black);padding:24px 0;font:500 12px var(--mono
 <body>
 <?php if (!$authed): ?>
   <div class="gate">
-    <img src="assets/img/hh-logo-black.png" alt="Hills &amp; Harbour" style="height:40px">
+    <img width="2400" height="921" src="assets/img/hh-logo-black.png" alt="Hills &amp; Harbour" style="height:40px">
     <p class="eyebrow" style="margin-top:40px">Private client area</p>
     <h1 style="font-size:40px">Home selections</h1>
     <p class="lede">Enter the access code from your project manager to choose the finishes for your new home.</p>
@@ -247,7 +246,7 @@ footer{border-top:1px solid var(--black);padding:24px 0;font:500 12px var(--mono
     </form>
   </div>
 <?php elseif ($done): ?>
-  <header><div class="wrap"><img src="assets/img/hh-logo-black.png" alt="Hills &amp; Harbour"></div></header>
+  <header><div class="wrap"><img width="2400" height="921" src="assets/img/hh-logo-black.png" alt="Hills &amp; Harbour"></div></header>
   <div class="wrap hero">
     <p class="eyebrow">Received</p>
     <h1>Thank you, <?= h($name) ?>.</h1>
@@ -255,7 +254,7 @@ footer{border-top:1px solid var(--black);padding:24px 0;font:500 12px var(--mono
     <p style="margin-top:24px"><a href="?logout=1">Close</a></p>
   </div>
 <?php else: ?>
-  <header><div class="wrap"><img src="assets/img/hh-logo-black.png" alt="Hills &amp; Harbour"><a href="?logout=1">Exit</a></div></header>
+  <header><div class="wrap"><img width="2400" height="921" src="assets/img/hh-logo-black.png" alt="Hills &amp; Harbour"><a href="?logout=1">Exit</a></div></header>
   <form method="post" id="selform">
     <input type="hidden" name="action" value="submit">
     <input type="hidden" name="csrf" value="<?= h($_SESSION['csrf']) ?>">
