@@ -23,11 +23,13 @@ return [
     'steel'  => ['Steel frame', 'Light-gauge steel. Termite proof, straight and dimensionally stable.', 'steel'],
   ]],
 
-  ['key' => 'ceiling', 'title' => 'Ceiling height', 'options' => [
-    '2440' => ['2440 mm', 'Standard ceiling height.', 'plain'],
-    '2550' => ['2550 mm', 'A little more air in every room.', 'plain'],
-    '2700' => ['2700 mm', 'Popular upgrade for a more open feel.', 'plain'],
-    '3000' => ['3000 mm or raked', 'Statement living areas.', 'plain'],
+  ['key' => 'ceiling', 'title' => 'Ceiling feature', 'multi' => true, 'info' => 'Tick any feature ceilings you would like. Tell us which rooms in the note.', 'options' => [
+    'flat'     => ['Flat ceiling', 'Standard flat ceiling throughout.', 'plain'],
+    'raked'    => ['Raked ceiling', 'Ceiling follows the roof pitch for height and volume.', 'plain'],
+    'dropped'  => ['Dropped-down ceiling', 'Lowered bulkhead to zone a kitchen, bed or living area.', 'plain'],
+    'coffered' => ['Coffered ceiling', 'Recessed grid panels for a classic, crafted look.', 'plain'],
+    'tray'     => ['Tray / recessed ceiling', 'Raised centre panel, often with hidden LED strip.', 'plain'],
+    'beams'    => ['Exposed beams', 'Timber-look feature beams across the ceiling.', 'timber'],
   ]],
 
   ['key' => 'windows', 'title' => 'Window glazing', 'options' => [
@@ -35,28 +37,9 @@ return [
     'double' => ['Double glazed', 'Better thermal and acoustic performance year round.', 'glass2'],
   ]],
 
-  ['key' => 'window-colour', 'title' => 'Window frame colour', 'options' => [
-    'monument' => ['Monument', 'Dark charcoal.', '#323233'],
-    'black'    => ['Matt black', '', '#141414'],
-    'woodland' => ['Woodland Grey', '', '#4b4c46'],
-    'surfmist' => ['Surfmist', 'Soft off-white.', '#e4e2d5'],
-    'white'    => ['White', '', '#f7f7f5'],
-  ]],
-
   ['key' => 'roof', 'title' => 'Roof material', 'options' => [
-    'colorbond' => ['Colorbond metal', 'Clean modern lines, light weight.', 'steel'],
-    'concrete'  => ['Concrete tiles', 'Traditional look, good acoustic mass.', 'tile600'],
+    'colorbond' => ['Colorbond sheets', 'Clean modern lines, light weight.', 'steel'],
     'terracotta'=> ['Terracotta tiles', 'Premium, colour-fast clay tiles.', '#a8573a'],
-  ]],
-
-  ['key' => 'roof-colour', 'title' => 'Roof colour', 'options' => [
-    'monument' => ['Monument', '', '#323233'],
-    'basalt'   => ['Basalt', '', '#6d6c6e'],
-    'woodland' => ['Woodland Grey', '', '#4b4c46'],
-    'shale'    => ['Shale Grey', '', '#bdbfba'],
-    'surfmist' => ['Surfmist', '', '#e4e2d5'],
-    'dune'     => ['Dune', '', '#b1ada3'],
-    'custom'   => ['Other colour', 'Tell us in the note.', 'plain'],
   ]],
 
   ['key' => 'roof-blanket', 'title' => 'Roof blanket (sarking)', 'info' => 'An insulated foil blanket under the roof sheets. Cuts heat gain and condensation.', 'options' => [
@@ -67,13 +50,6 @@ return [
   ['key' => 'whirlybird', 'title' => 'Whirlybird roof vent', 'options' => [
     'yes' => ['Yes', 'Vents hot air out of the roof space.', 'yes'],
     'no'  => ['No', 'Not required.', 'no'],
-  ]],
-
-  ['key' => 'gutters', 'title' => 'Gutters & fascia', 'options' => [
-    'quad'    => ['Quad gutter', 'Classic profile with fascia.', 'plain'],
-    'square'  => ['Square-line gutter', 'Crisp, modern edge.', 'plain'],
-    'fascia'  => ['Fascia-gutter', 'Slim one-piece look, minimal.', 'plain'],
-    'boxed'   => ['Hidden / box gutter', 'Parapet look where the design suits.', 'plain'],
   ]],
 
   ['key' => 'outside-paint', 'title' => 'Outside paint', 'options' => [
@@ -90,13 +66,6 @@ return [
     'cladding' => ['Cladding', 'Weatherboard, Linea or timber-look cladding.', 'clad'],
   ]],
 
-  ['key' => 'front-door', 'title' => 'Front entry door', 'options' => [
-    'standard' => ['Standard entry door', 'As per plans.', 'plain'],
-    'wide'     => ['Wide feature door', '1020 or 1200 mm statement door.', 'timber'],
-    'pivot'    => ['Pivot door', 'Oversized door on a centre pivot.', 'timber'],
-    'glazed'   => ['Glazed / sidelight', 'Door with glass panel or sidelights.', 'glass'],
-  ]],
-
   ['key' => 'garage-door', 'title' => 'Garage door', 'options' => [
     'plan'   => ['As per plans', 'Standard sectional door with motor.', 'clad'],
     'custom' => ['Custom garage door', 'Timber-look, slimline, glass or tilt door. Describe it in the note.', 'timber'],
@@ -110,26 +79,7 @@ return [
     'yes' => ['Add internal walls', 'Premium upgrade for comfort and sound between rooms.', 'yes'],
   ]],
 
-  ['key' => 'heating', 'title' => 'Heating & cooling', 'options' => [
-    'split'   => ['Split systems', 'Wall units in living and main bedroom.', 'plain'],
-    'ducted'  => ['Ducted reverse cycle', 'Whole-home ducted system.', 'plain'],
-    'zoned'   => ['Ducted with zones', 'Control each zone separately.', 'plain'],
-    'none'    => ['Not required', '', 'no'],
-  ]],
 
-  ['key' => 'hot-water', 'title' => 'Hot water', 'options' => [
-    'gas'      => ['Gas instantaneous', 'Continuous flow, endless hot water.', 'plain'],
-    'electric' => ['Electric storage', '', 'plain'],
-    'heatpump' => ['Heat pump', 'Very efficient electric option.', 'plain'],
-    'solar'    => ['Solar hot water', '', 'plain'],
-  ]],
-
-  ['key' => 'solar', 'title' => 'Solar power', 'options' => [
-    'none'    => ['Not required', '', 'no'],
-    '6'       => ['6.6 kW system', 'Suits most homes.', 'glass'],
-    '10'      => ['10 kW + system', 'For larger homes or EV charging.', 'glass'],
-    'battery' => ['Solar + battery', 'Store power for the evening.', 'glass2'],
-  ]],
 
   ['key' => 'rainwater', 'title' => 'Rainwater tank', 'options' => [
     'yes' => ['Yes', 'Tank plumbed to toilets / laundry or garden.', 'yes'],
@@ -169,22 +119,17 @@ return [
     'solid'  => ['Solid core', 'Heavier feel, better sound control.', 'timber'],
   ]],
 
-  ['key' => 'door-height', 'title' => 'Internal door height', 'options' => [
-    '2040' => ['2040 mm', 'Standard height.', 'plain'],
-    '2340' => ['2340 mm', 'Taller doors, pair well with high ceilings.', 'plain'],
+
+  ['key' => 'skirting', 'title' => 'Skirting', 'options' => [
+    '67'  => ['67 mm', 'Standard height.', 'plain'],
+    '92'  => ['92 mm', 'A little more presence.', 'plain'],
+    '140' => ['140 mm', 'Tall, suits high ceilings.', 'plain'],
   ]],
 
-  ['key' => 'cornice', 'title' => 'Cornice', 'options' => [
-    'cove'      => ['Cove cornice', 'Standard curved profile.', 'plain'],
-    'square'    => ['Square set', 'Clean, sharp ceiling line.', 'plain'],
-    'shadow'    => ['Shadowline', 'Recessed shadow gap, very modern.', 'plain'],
-  ]],
-
-  ['key' => 'skirting', 'title' => 'Skirting & architraves', 'options' => [
-    '67'     => ['67 mm standard', '', 'plain'],
-    '90'     => ['90 mm', '', 'plain'],
-    '135'    => ['135 mm tall', '', 'plain'],
-    'shadow' => ['Shadowline / no skirting', '', 'plain'],
+  ['key' => 'architraves', 'title' => 'Architraves', 'options' => [
+    '67'  => ['67 mm', 'Standard width.', 'plain'],
+    '92'  => ['92 mm', 'A little more presence.', 'plain'],
+    '140' => ['140 mm', 'Wide, classic frame around doors.', 'plain'],
   ]],
 
   ['key' => 'flooring', 'title' => 'Main floor flooring', 'options' => [
@@ -195,14 +140,9 @@ return [
   ]],
 
   ['key' => 'bedroom-floor', 'title' => 'Bedroom flooring', 'options' => [
-    'carpet' => ['Carpet', 'Soft underfoot in bedrooms.', '#bdb6aa'],
-    'same'   => ['Same as main floor', 'One floor finish throughout.', 'hybrid'],
-  ]],
-
-  ['key' => 'wet-tiles', 'title' => 'Wet area wall tiling', 'options' => [
-    'standard' => ['Standard height', 'Tiled skirting and shower recess.', 'tile600'],
-    'full'     => ['Floor to ceiling', 'Full height tiles in bathrooms and ensuite.', 'tile1200'],
-    'feature'  => ['Feature wall / niche', 'Feature tile wall and shower niche.', 'herring'],
+    'carpet' => ['Carpet', 'Soft and warm underfoot.', '#bdb6aa'],
+    'tiles'  => ['Tiles', 'Cool, hard-wearing and easy to clean.', 'tile600'],
+    'timber' => ['Timber flooring', 'Engineered or solid timber boards.', 'hybrid'],
   ]],
 
   ['key' => 'tapware', 'title' => 'Tapware, hardware & handles', 'options' => [
@@ -220,15 +160,9 @@ return [
   ]],
 
   ['key' => 'toilet', 'title' => 'Toilet suites', 'options' => [
-    'close'  => ['Close-coupled', 'Standard.', 'plain'],
-    'btw'    => ['Back to wall', 'Hidden pipework, easy to clean.', 'plain'],
+    'close'  => ['Close-coupled', 'Cistern sits on the pan. Our standard.', 'plain'],
+    'btw'    => ['Back to wall, in-wall cistern', 'Pan against the wall, cistern hidden behind it.', 'plain'],
     'hung'   => ['Wall-hung', 'In-wall cistern, floating look.', 'plain'],
-  ]],
-
-  ['key' => 'wardrobes', 'title' => 'Wardrobes', 'options' => [
-    'standard' => ['Shelf & rail', 'Standard fit-out.', 'plain'],
-    'drawers'  => ['Built-in drawers', 'Shelving with drawer units.', 'timber'],
-    'walkin'   => ['Custom walk-in fit-out', 'Fully designed robe joinery.', 'timber'],
   ]],
 
   // ---------------- Kitchen ----------------
@@ -275,17 +209,6 @@ return [
     'other' => ['Other', 'Waterfall ends, porcelain, natural stone. Add it in the note.', 'plain'],
   ]],
 
-  ['key' => 'splashback', 'title' => 'Kitchen splashback', 'options' => [
-    'stone' => ['Stone to match bench', '', 'stone'],
-    'tile'  => ['Tiles', 'Subway, finger or feature tile.', 'tile600'],
-    'glass' => ['Glass', 'Coloured or mirror glass.', 'glass2'],
-  ]],
-
-  ['key' => 'sink', 'title' => 'Kitchen sink', 'options' => [
-    'single'  => ['Single undermount', '', 'steel'],
-    'double'  => ['Double undermount', '', 'steel'],
-    'butler'  => ['Butler / farmhouse sink', '', '#eeeeea'],
-  ]],
 
   // ---------------- Outside ----------------
   ['group' => 'Outside works'],

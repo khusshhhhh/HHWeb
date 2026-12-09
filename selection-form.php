@@ -33,7 +33,9 @@ function photo($cat, $opt) {
   }
   static $u = null;
   if ($u === null) $u = is_file(__DIR__ . '/includes/selection-photos.php') ? include __DIR__ . '/includes/selection-photos.php' : [];
-  return isset($u["$cat-$opt"]) ? 'https://images.unsplash.com/' . $u["$cat-$opt"] . '?w=480&h=360&fit=crop&auto=format&q=70' : null;
+  if (!isset($u["$cat-$opt"])) return null;
+  $v = $u["$cat-$opt"];
+  return str_starts_with($v, 'http') ? $v : 'https://images.unsplash.com/' . $v . '?w=480&h=360&fit=crop&auto=format&q=70';
 }
 
 // Same SMTP helper as send.php (Google Workspace, smtp.gmail.com:465)
@@ -190,6 +192,7 @@ h2.group{font-size:28px;letter-spacing:-.02em;padding:56px 0 8px;border-bottom:1
 .opt .vis{aspect-ratio:4/3;background:var(--panel);background-size:cover;background-position:center;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
 .opt .vis .chip{position:absolute;left:8px;bottom:8px;width:34px;height:34px;border:2px solid #fff;outline:1px solid #0003}
 .opt .vis img{width:100%;height:100%;object-fit:cover;display:block}
+.opt .vis img[src*="nero"]{object-fit:contain;background:#fff;padding:8px}
 .opt .txt{padding:10px 12px 12px}
 .opt b{display:block;font-size:15px;font-weight:600}
 .opt small{display:block;color:var(--meta);font-size:13px;line-height:1.35;margin-top:2px}
@@ -326,7 +329,7 @@ footer{border-top:1px solid var(--black);padding:24px 0;font:500 12px var(--mono
       </div>
     </div>
   </form>
-  <footer><div class="wrap">Hills &amp; Harbour · Adelaide · 0415 386 318 · Photos are examples only, from Unsplash</div></footer>
+  <footer><div class="wrap">Hills &amp; Harbour · Adelaide · 0415 386 318 · Photos are examples only, from Unsplash and Nero Tapware</div></footer>
   <script>
     var f = document.getElementById('selform');
     function count() {
