@@ -634,6 +634,8 @@
       ['glenunga', 'Portrush, Glenunga', '../assets/img/stock/adelaide-home-1600.webp', 'Development · In planning'],
       ['ingle-farm', 'Albara, Ingle Farm', '../assets/img/projects/ingle-farm-exterior.webp', 'Development · Complete'],
       ['parafield-gardens', 'Taylor, Parafield Gardens', '../assets/img/projects/parafield-gardens-render.webp', 'Development · Planning granted'],
+      ['salisbury-north', 'Pira, Salisbury North', '../assets/img/projects/salisbury-north-render.webp', 'Development · In planning'],
+      ['parafield-gardens-chesser', 'Chesser, Parafield Gardens', '../assets/img/projects/parafield-gardens-chesser-render.webp', 'Development · Planning granted'],
       ['payneham-south', 'Coorara, Payneham South', '../assets/img/projects/payneham-south-front.webp', 'Custom house · In construction'],
       ['telowie-avenue', 'Telowie, Ingle Farm', '../assets/img/projects/telowie-avenue-render.webp', 'Custom house · In construction'],
       ['holden-hill', 'Elliot, Holden Hill', '../assets/img/projects/holden-hill-render.webp', 'Development · Starts soon'],
